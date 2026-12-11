@@ -21,7 +21,7 @@
     <section id="profile">
         <h2>Profile</h2>
            
-             <img src="" alt=""> 
+             <img src="046A0339.jpg.JPG" alt="Musab Abdulkadir profile picture"> 
              <p>Musab Abdulkadir</p>
 
     </section>
@@ -69,7 +69,7 @@
     <section id="about">
         <h2>About</h2>
     </section>
-    <section id="">
+    <section id="task-creation">
         <form action="">
             <fieldset>
                 <legend>Task Information</legend>
@@ -162,71 +162,176 @@
             </li>
 
             <!-- Task 3 -->
-        <li>
-            <article>
-                <h3>Morning Exercise</h3>
-                <p>Description: Complete workout.</p>
-                <p>Due Date: <time datetime="2026-12-12">December 12, 2026</time></p>
-                <p>Priority: Low</p>
-                <p>Category: Health</p>
-                <p>Status: Completed</p>
+            <li>
+                <article>
+                    <h3>Morning Exercise</h3>
+                    <p>Description: Complete workout.</p>
+                    <p>Due Date: <time datetime="2026-12-12">December 12, 2026</time></p>
+                    <p>Priority: Low</p>
+                    <p>Category: Health</p>
+                    <p>Status: Completed</p>
 
-                <label>
-                    <input type="checkbox" name="task3-completed" checked>
-                    Mark as completed
-                </label>
+                    <label>
+                        <input type="checkbox" name="task3-completed" checked>
+                        Mark as completed
+                    </label>
 
-                <button type="button">Edit</button>
-                <button type="button">Delete</button>
-            </article>
-        </li>
+                    <button type="button">Edit</button>
+                    <button type="button">Delete</button>
+                </article>
+            </li>
 
-        <!-- Task 4 -->
-        <li>
-            <article>
-                <h3>Organize Study Materials</h3>
-                <p>Description: study documents.</p>
-                <p>Due Date: <time datetime="2026-12-18">December 18, 2026</time></p>
-                <p>Priority: Medium</p>
-                <p>Category: Personal</p>
-                <p>Status: Pending</p>
+            <!-- Task 4 -->
+            <li>
+                <article>
+                    <h3>Organize Study Materials</h3>
+                    <p>Description: study documents.</p>
+                    <p>Due Date: <time datetime="2026-12-18">December 18, 2026</time></p>
+                    <p>Priority: Medium</p>
+                    <p>Category: Personal</p>
+                    <p>Status: Pending</p>
 
-                <label>
-                    <input type="checkbox" name="task4-completed">
-                    Mark as completed
-                </label>
+                    <label>
+                        <input type="checkbox" name="task4-completed">
+                        Mark as completed
+                    </label>
 
-                <button type="button">Edit</button>
-                <button type="button">Delete</button>
-            </article>
-        </li>
+                    <button type="button">Edit</button>
+                    <button type="button">Delete</button>
+                </article>
+            </li>
 
-        <!-- Task 5 -->
-        <li>
-            <article>
-                <h3>Complete Project Documentation</h3>
-                <p>Description: Review project documentation.</p>
-                <p>Due Date: <time datetime="2026-12-10">December 10, 2026</time></p>
-                <p>Priority: High</p>
-                <p>Category: Work</p>
-                <p>Status: Pending</p>
+            <!-- Task 5 -->
+            <li>
+                <article>
+                    <h3>Complete Project Documentation</h3>
+                    <p>Description: Review project documentation.</p>
+                    <p>Due Date: <time datetime="2026-12-10">December 10, 2026</time></p>
+                    <p>Priority: High</p>
+                    <p>Category: Work</p>
+                    <p>Status: Pending</p>
 
-                <label>
-                    <input type="checkbox" name="task5-completed">
-                    Mark as completed
-                </label>
+                    <label>
+                        <input type="checkbox" name="task5-completed">
+                        Mark as completed
+                    </label>
 
-                <button type="button">Edit</button>
-                <button type="button">Delete</button>
-            </article>
-        </li>
+                    <button type="button">Edit</button>
+                    <button type="button">Delete</button>
+                </article>
+            </li>
 
-    </ul>
-</section>
-    
+        </ul>
+    </section>
+
+    <section id="categories">
+        <h2>Task Categories</h2>
+
+        <ul>
+            <li>
+                <article>
+                    <h3>Personal</h3>
+                    <p>Daily activities and personal responsibilities.</p>
+                    <p>Example: Organizing your room and shopping.</p>
+                </article>
+            </li>
+
+            <li>
+                <article>
+                    <h3>Education</h3>
+                    <p>Assignments, studying, and academic activities.</p>
+                    <p>Example: Completing homework and preparing for exams.</p>
+                </article>
+            </li>
+
+            <li>
+                <article>
+                    <h3>Work</h3>
+                    <p>Professional tasks and work-related responsibilities.</p>
+                    <p>Example: Attending meetings and completing projects.</p>
+                </article>
+            </li>
+
+            <li>
+                <article>
+                    <h3>Health</h3>
+                    <p>Exercise, fitness, and health-related activities.</p>
+                    <p>Example: Morning workouts and medical appointments.</p>
+                </article>
+            </li>
+
+            <li>
+                <article>
+                    <h3>Other</h3>
+                    <p>Activities that do not belong to the categories above.</p>
+                    <p>Example: General activities and miscellaneous responsibilities.</p>
+                </article>
+            </li>
+        </ul>
+    </section>
+
+    <section id="search">
+        <h2>Search and Filter Tasks</h2>
+
+        <form action="">
+            <fieldset>
+                <legend>Find Your Tasks</legend>
+
+                <!-- Search by task name -->
+                <label for="search-task">Search Task:</label>
+                <input 
+                    type="search" 
+                    id="search-task" 
+                    name="searchTask"
+                    placeholder="Enter task name..."
+                >
+
+                <!-- Filter by category -->
+                <label for="filter-category">Filter by Category:</label>
+                <select id="filter-category" name="category">
+                    <option value="">All Categories</option>
+                    <option value="personal">Personal</option>
+                    <option value="education">Education</option>
+                    <option value="work">Work</option>
+                    <option value="health">Health</option>
+                    <option value="other">Other</option>
+                </select>
+
+                <!-- Filter by status -->
+                <label for="filter-status">Filter by Status:</label>
+                <select id="filter-status" name="status">
+                    <option value="">All Statuses</option>
+                    <option value="pending">Pending</option>
+                    <option value="in-progress">In Progress</option>
+                    <option value="completed">Completed</option>
+                </select>
+
+                <button type="submit">Search Tasks</button>
+
+            </fieldset>
+        </form>
     </section>
     
 </main>
-    
+
+<footer id="about">
+
+    <h2>About My Task Manager</h2>
+
+    <p>My Task Manager helps users organize their daily activities, 
+       manage responsibilities, and track their progress.</p>
+
+    <p>Developed by: Musab Abdulkadir</p>
+
+    <p>
+        Contact:
+        <a href="mailto:your-email@example.com">
+            Email Me
+        </a>
+    </p>
+
+    <p>&copy; 2026 My Task Manager. All rights reserved.</p>
+
+</footer>
 </body>
 </html>
