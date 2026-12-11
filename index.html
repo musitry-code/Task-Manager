@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My personal Task manager</title>
+    
+</head>
+<body>
+    <header>
+     <h1>My Task Manager</h1>
+     
+     <nav>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#tasks">My Tasks</a>
+    <a href="#categories">Categories</a>
+    <a href="#about">About</a>
+    </nav>
+
+     
+    <section id="profile">
+        <h2>Profile</h2>
+           
+             <img src="" alt=""> 
+             <p>Musab Abdulkadir</p>
+
+    </section>
+
+    </header>
+   
+
+<main>
+    <section id="dashboard">
+        <h2>Dashboard</h2>
+
+        <div>
+            <article>
+                <h3>Total Tasks</h3>
+                <p>15</p>
+            </article>
+
+            <article>
+                <h3>Completed Tasks</h3>
+                <p>7</p>
+            </article>
+
+            <article>
+                <h3>Pending Tasks</h3>
+                <p>5</p>
+            </article>
+
+            <article>
+                <h3>Overdue Tasks</h3>
+                <p>3</p>
+                </article>
+        </div>
+    </section>
+
+    <section id="tasks">
+        <h2>My Tasks</h2>
+
+        
+    </section>
+
+    <section id="category">
+        <h2>Categories</h2>
+    </section>
+
+    <section id="about">
+        <h2>About</h2>
+    </section>
+    <section id="">
+        <form action="">
+            <fieldset>
+                <legend>Task Information</legend>
+                <label for="title">Task title</label>
+                <input type="text" id="title" name="title">
+
+                <label for="description">Description</label>
+                <textarea id="description" name="description"></textarea>
+
+                <label for="date">Due date</label>
+                <input type="date" id="date" name="dueDate">
+
+                <label for="priority">Priority</label>
+
+                <select id="priority" name="priority">
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                </select>
+
+                <label for="categories">Categories</label>
+                <select name="categories" id="categories">
+                    <option>Personal</option>
+                    <option>Education</option>
+                    <option>Work</option>
+                    <option>Health</option>
+                    <option>Other</option>
+                </select>
+
+                <label for="status">Status</label>
+
+                <select id="status" name="status">
+                    <option value="pending">Pending</option>
+                    <option value="in-progress">In Progress</option>
+                    <option value="completed">Completed</option>
+                </select>
+
+                <label for="reminder">Task Reminder</label>
+                <input type="checkbox" id="reminder" name="reminder">
+
+                <button type="submit">Submit Task</button>
+            </fieldset>
+        </form>
+        
+    </section>
+    
+
+    <section id="tasks">
+        <h2>My Tasks</h2>
+
+        <ul>
+            <!-- Task 1 -->
+            <li>
+                <article>
+                    <h3>Complete HTML Assignment</h3>
+                    <p>Description: Finish the Personal Task Manager project.</p>
+                    <p>Due Date: <time datetime="2026-12-15">December 15, 2026</time></p>
+                    <p>Priority: High</p>
+                    <p>Category: Education</p>
+                    <p>Status: In Progress</p>
+
+                    <label>
+                        <input type="checkbox" name="task1-completed">
+                        Mark as completed
+                    </label>
+
+                    <button type="button">Edit</button>
+                    <button type="button">Delete</button>
+                </article>
+            </li>
+
+            <!-- Task 2 -->
+            <li>
+                <article>
+                    <h3>Study JavaScript</h3>
+                    <p>Description: Practice JavaScript .</p>
+                    <p>Due Date: <time datetime="2026-12-16">December 16, 2026</time></p>
+                    <p>Priority: Medium</p>
+                    <p>Category: Education</p>
+                    <p>Status: Pending</p>
+
+                    <label>
+                        <input type="checkbox" name="task2-completed">
+                        Mark as completed
+                    </label>
+
+                    <button type="button">Edit</button>
+                    <button type="button">Delete</button>
+                </article>
+            </li>
+
+            <!-- Task 3 -->
+        <li>
+            <article>
+                <h3>Morning Exercise</h3>
+                <p>Description: Complete workout.</p>
+                <p>Due Date: <time datetime="2026-12-12">December 12, 2026</time></p>
+                <p>Priority: Low</p>
+                <p>Category: Health</p>
+                <p>Status: Completed</p>
+
+                <label>
+                    <input type="checkbox" name="task3-completed" checked>
+                    Mark as completed
+                </label>
+
+                <button type="button">Edit</button>
+                <button type="button">Delete</button>
+            </article>
+        </li>
+
+        <!-- Task 4 -->
+        <li>
+            <article>
+                <h3>Organize Study Materials</h3>
+                <p>Description: study documents.</p>
+                <p>Due Date: <time datetime="2026-12-18">December 18, 2026</time></p>
+                <p>Priority: Medium</p>
+                <p>Category: Personal</p>
+                <p>Status: Pending</p>
+
+                <label>
+                    <input type="checkbox" name="task4-completed">
+                    Mark as completed
+                </label>
+
+                <button type="button">Edit</button>
+                <button type="button">Delete</button>
+            </article>
+        </li>
+
+        <!-- Task 5 -->
+        <li>
+            <article>
+                <h3>Complete Project Documentation</h3>
+                <p>Description: Review project documentation.</p>
+                <p>Due Date: <time datetime="2026-12-10">December 10, 2026</time></p>
+                <p>Priority: High</p>
+                <p>Category: Work</p>
+                <p>Status: Pending</p>
+
+                <label>
+                    <input type="checkbox" name="task5-completed">
+                    Mark as completed
+                </label>
+
+                <button type="button">Edit</button>
+                <button type="button">Delete</button>
+            </article>
+        </li>
+
+    </ul>
+</section>
+    
+    </section>
+    
+</main>
+    
+</body>
+</html>
