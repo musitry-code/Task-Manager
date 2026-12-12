@@ -1,0 +1,859 @@
+
+/* =========================================
+   1. CSS FOUNDATION
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Main Colors */
+    --background: #100B09;
+    --surface: #1A100D;
+    --surface-light: #241510;
+
+    /* Orange Palette */
+    --primary: #FF713F;
+    --primary-light: #FF914D;
+    --primary-dark: #C94D27;
+
+    /* Text */
+    --text: #F5E6DF;
+    --text-secondary: #BDAFA8;
+
+    /* Borders */
+    --border: #633522;
+
+    /* Status Colors */
+    --success: #54B879;
+    --warning: #E9AA42;
+    --danger: #E85D5D;
+
+    /* Spacing */
+    --space-small: 0.5rem;
+    --space-medium: 1rem;
+    --space-large: 1.5rem;
+    --space-xl: 2rem;
+
+    /* Radius */
+    --radius-small: 8px;
+    --radius-medium: 14px;
+    --radius-large: 24px;
+}
+
+
+/* =========================================
+   2. GENERAL STYLING
+========================================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+
+    background-color: var(--background);
+    color: var(--text);
+}
+
+h1,
+h2,
+h3 {
+    color: var(--primary);
+}
+
+h2 {
+    margin-bottom: var(--space-medium);
+}
+
+p {
+    margin-bottom: var(--space-small);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+button {
+    cursor: pointer;
+}
+
+
+/* =========================================
+   3. HEADER AND NAVIGATION
+========================================= */
+
+header {
+    background-color: var(--background);
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+
+    grid-template-areas:
+        "profile title logo"
+        "navigation navigation navigation";
+
+    align-items: center;
+
+    gap: var(--space-large);
+
+    padding: var(--space-large);
+
+    border-bottom: 1px solid var(--border);
+}
+
+/* Application Name */
+
+header h1 {
+    grid-area: title;
+
+    color: var(--primary);
+
+    font-size: 1.8rem;
+
+    text-align: center;
+}
+
+/* Profile */
+
+header section#profile {
+    grid-area: profile;
+
+    display: flex;
+
+    flex-direction: row;
+
+    align-items: center;
+
+    gap: var(--space-small);
+}
+
+header section#profile h2 {
+    color: var(--primary);
+
+    font-size: 1rem;
+
+    margin: 0;
+}
+
+header section#profile p {
+    color: var(--text-secondary);
+
+    font-size: 0.85rem;
+
+    margin: 0;
+}
+
+header section#profile img {
+    width: 50px;
+    height: 50px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    border: 3px solid var(--primary);
+
+    box-shadow: 0 0 12px rgba(255, 113, 63, 0.5);
+}
+
+/* Logo */
+
+header .logo {
+    grid-area: logo;
+
+    justify-self: end;
+}
+
+header .logo img {
+    width: 55px;
+    height: 55px;
+    border-radius: 20px;
+    object-fit: contain;
+}
+
+/* Navigation */
+
+header nav {
+    grid-area: navigation;
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: var(--space-large);
+}
+
+header nav a {
+    color: var(--primary);
+
+    font-weight: bold;
+
+    padding: 0.4rem 0.7rem;
+
+    transition: color 0.3s ease,
+                background-color 0.3s ease;
+}
+
+header nav a:hover {
+    color: var(--white);
+
+    background-color: var(--surface-light);
+
+    border-radius: var(--radius-small);
+}
+
+
+/* =========================================
+   4. MAIN PAGE LAYOUT
+========================================= */
+
+main {
+    width: 92%;
+
+    max-width: 80rem;
+
+    margin: var(--space-xl) auto;
+
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    gap: var(--space-large);
+}
+
+main > section {
+    min-width: 0;
+
+    background-color: var(--surface);
+
+    padding: var(--space-large);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-medium);
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+main > section > h2 {
+    color: var(--primary);
+
+    border-bottom: 1px solid var(--border);
+
+    padding-bottom: var(--space-small);
+
+    margin-bottom: var(--space-large);
+}
+
+
+/* =========================================
+   5. DASHBOARD
+========================================= */
+
+#dashboard > div {
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    gap: var(--space-medium);
+}
+
+#dashboard article {
+    background-color: var(--surface-light);
+
+    padding: var(--space-large);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-medium);
+
+    border-top: 3px solid var(--primary);
+
+    text-align: center;
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+#dashboard article:hover {
+    transform: translateY(-5px);
+
+    box-shadow: 0 0 15px rgba(255, 113, 63, 0.2);
+}
+
+#dashboard article h3 {
+    color: var(--text-secondary);
+
+    font-size: 1rem;
+
+    margin-bottom: var(--space-small);
+}
+
+#dashboard article p {
+    color: var(--primary);
+
+    font-size: 2.2rem;
+
+    font-weight: bold;
+
+    margin: 0;
+}
+
+
+/* =========================================
+   6. TASK CREATION FORM
+========================================= */
+
+main > section[id=""] form {
+    width: 100%;
+}
+
+fieldset {
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-medium);
+
+    padding: var(--space-medium);
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: var(--space-small);
+}
+
+legend {
+    color: var(--primary);
+
+    font-weight: bold;
+
+    padding: 0 var(--space-small);
+}
+
+fieldset label {
+    color: var(--text);
+
+    font-weight: 600;
+
+    margin-top: var(--space-small);
+}
+
+/* Input Fields */
+
+input[type="text"],
+input[type="date"],
+input[type="search"],
+select,
+textarea {
+    width: 100%;
+
+    padding: 0.75rem;
+
+    background-color: var(--surface-light);
+
+    color: var(--text);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-small);
+
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+/* Dropdown Options */
+
+select option {
+    background-color: var(--surface-light);
+
+    color: var(--text);
+}
+
+/* Textarea */
+
+textarea {
+    min-height: 100px;
+
+    resize: vertical;
+}
+
+/* Input Focus */
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+
+    border-color: var(--primary);
+
+    box-shadow: 0 0 8px rgba(255, 113, 63, 0.35);
+}
+
+/* Checkbox */
+
+input[type="checkbox"] {
+    accent-color: var(--primary);
+
+    width: 17px;
+
+    height: 17px;
+
+    vertical-align: middle;
+}
+
+/* Submit Button */
+
+fieldset button {
+    background-color: var(--primary);
+
+    color: var(--background);
+
+    font-weight: bold;
+
+    border: none;
+
+    border-radius: var(--radius-small);
+
+    padding: 0.8rem;
+
+    margin-top: var(--space-medium);
+
+    transition: background-color 0.3s ease,
+                transform 0.3s ease;
+}
+
+fieldset button:hover {
+    background-color: var(--primary-light);
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   7. TASK LIST
+========================================= */
+
+#tasks:has(ul) > ul {
+    list-style: none;
+
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    gap: var(--space-medium);
+}
+
+#tasks:has(ul) li {
+    min-width: 0;
+}
+
+/* Task Cards */
+
+#tasks:has(ul) article {
+    background-color: var(--surface-light);
+
+    padding: var(--space-medium);
+
+    border: 1px solid var(--border);
+
+    border-left: 4px solid var(--primary);
+
+    border-radius: var(--radius-medium);
+
+    height: 100%;
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+#tasks:has(ul) article:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 0 12px rgba(255, 113, 63, 0.15);
+}
+
+#tasks:has(ul) article h3 {
+    color: var(--primary);
+
+    margin-bottom: var(--space-small);
+}
+
+#tasks:has(ul) article p {
+    color: var(--text-secondary);
+
+    font-size: 0.95rem;
+}
+
+/* Priority */
+
+#tasks:has(ul) article p:nth-of-type(3) {
+    color: var(--warning);
+
+    font-weight: bold;
+}
+
+/* Status */
+
+#tasks:has(ul) article p:nth-of-type(5) {
+    color: var(--success);
+
+    font-weight: bold;
+}
+
+/* Completed Task */
+
+#tasks:has(ul) li:nth-child(3) article {
+    border-left-color: var(--success);
+
+    background-color: #18251C;
+}
+
+#tasks:has(ul) li:nth-child(3) article h3 {
+    color: var(--success);
+
+    text-decoration: line-through;
+}
+
+/* Task Buttons */
+
+#tasks:has(ul) article button {
+    padding: 0.5rem 0.9rem;
+
+    margin: var(--space-small) 0.3rem 0 0;
+
+    border: none;
+
+    border-radius: var(--radius-small);
+
+    color: var(--background);
+
+    font-weight: bold;
+
+    transition: opacity 0.3s ease;
+}
+
+/* Edit */
+
+#tasks:has(ul) article button:first-of-type {
+    background-color: var(--primary);
+}
+
+/* Delete */
+
+#tasks:has(ul) article button:last-of-type {
+    background-color: var(--danger);
+}
+
+#tasks:has(ul) article button:hover {
+    opacity: 0.8;
+}
+
+
+/* =========================================
+   8. TASK CATEGORIES
+========================================= */
+
+#categories > ul {
+    list-style: none;
+
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    gap: var(--space-medium);
+}
+
+#categories li article {
+    background-color: var(--surface-light);
+
+    padding: var(--space-medium);
+
+    border: 1px solid var(--border);
+
+    border-top: 3px solid var(--primary);
+
+    border-radius: var(--radius-medium);
+
+    height: 100%;
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+#categories li article:hover {
+    transform: translateY(-4px);
+
+    box-shadow: 0 0 12px rgba(255, 113, 63, 0.15);
+}
+
+#categories li article h3 {
+    color: var(--primary);
+
+    margin-bottom: var(--space-small);
+}
+
+#categories li article p {
+    color: var(--text-secondary);
+}
+
+
+/* =========================================
+   9. SEARCH AND FILTER
+========================================= */
+
+#search fieldset {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: var(--space-small);
+}
+
+#search input,
+#search select {
+    width: 100%;
+}
+
+/* Search Button */
+
+#search button {
+    background-color: var(--primary);
+
+    color: var(--background);
+
+    font-weight: bold;
+
+    border: none;
+
+    padding: 0.75rem;
+
+    border-radius: var(--radius-small);
+
+    transition: background-color 0.3s ease;
+}
+
+#search button:hover {
+    background-color: var(--primary-light);
+}
+
+
+/* =========================================
+   10. FOOTER
+========================================= */
+
+footer {
+    background-color: var(--surface);
+
+    color: var(--text-secondary);
+
+    padding: var(--space-xl);
+
+    border-top: 1px solid var(--border);
+
+    text-align: center;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: var(--space-small);
+}
+
+footer h2 {
+    color: var(--primary);
+}
+
+footer p {
+    margin: 0;
+}
+
+footer a {
+    color: var(--primary);
+
+    text-decoration: underline;
+
+    transition: color 0.3s ease;
+}
+
+footer a:hover {
+    color: var(--primary-light);
+}
+
+
+/* =========================================
+   11. TABLET RESPONSIVENESS
+   Screens 768px and wider
+========================================= */
+
+@media (min-width: 48rem) {
+
+    /* Dashboard */
+
+    #dashboard > div {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Task Cards */
+
+    #tasks:has(ul) > ul {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Categories */
+
+    #categories > ul {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Search */
+
+    #search fieldset {
+        display: grid;
+
+        grid-template-columns: repeat(2, 1fr);
+
+        align-items: center;
+    }
+
+    #search legend {
+        grid-column: 1 / -1;
+    }
+
+    /* Footer */
+
+    footer {
+        flex-direction: row;
+
+        flex-wrap: wrap;
+
+        justify-content: space-around;
+    }
+}
+
+
+/* =========================================
+   12. DESKTOP RESPONSIVENESS
+   Screens 1280px and wider
+========================================= */
+
+@media (min-width: 80rem) {
+
+    /* Main Layout */
+
+    main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Full Width Sections */
+
+    #dashboard,
+    #categories,
+    #search {
+        grid-column: 1 / -1;
+    }
+
+    /* Form and Task List */
+
+    main > section[id=""] {
+        grid-column: 1;
+    }
+
+    #tasks:has(ul) {
+        grid-column: 2;
+    }
+
+    /* Dashboard */
+
+    #dashboard > div {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    /* Task Cards */
+
+    #tasks:has(ul) > ul {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Categories */
+
+    #categories > ul {
+        grid-template-columns: repeat(5, 1fr);
+    }
+
+    /* Search */
+
+    #search fieldset {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    #search legend {
+        grid-column: 1 / -1;
+    }
+}
+
+
+/* =========================================
+   13. SMALL SCREEN HEADER
+========================================= */
+
+@media (max-width: 47.99rem) {
+
+    header {
+        grid-template-columns: 1fr;
+
+        grid-template-areas:
+            "profile"
+            "title"
+            "logo"
+            "navigation";
+
+        justify-items: center;
+
+        text-align: center;
+    }
+
+    header section#profile {
+        flex-direction: column;
+
+        align-items: center;
+    }
+
+    header .logo {
+        justify-self: center;
+    }
+
+    header nav {
+        gap: var(--space-small);
+    }
+
+    header nav a {
+        font-size: 0.9rem;
+    }
+}
