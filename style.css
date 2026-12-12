@@ -823,7 +823,7 @@ footer a:hover {
    13. SMALL SCREEN HEADER
 ========================================= */
 
-@media (max-width: 47.99rem) {
+@media (max-width: 400px) {
 
     header {
         grid-template-columns: 1fr;
@@ -835,13 +835,11 @@ footer a:hover {
             "navigation";
 
         justify-items: center;
-
         text-align: center;
     }
 
     header section#profile {
         flex-direction: column;
-
         align-items: center;
     }
 
@@ -850,6 +848,8 @@ footer a:hover {
     }
 
     header nav {
+        flex-direction: column;
+        align-items: center;
         gap: var(--space-small);
     }
 
@@ -857,3 +857,4 @@ footer a:hover {
         font-size: 0.9rem;
     }
 }
+
