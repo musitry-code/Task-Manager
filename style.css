@@ -110,7 +110,7 @@ header {
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
 
     grid-template-areas:
-        "profile title logo"
+        "logo title profile"
         "navigation navigation navigation";
 
     align-items: center;
@@ -137,6 +137,7 @@ header h1 {
 /* Profile */
 
 header section#profile {
+
     grid-area: profile;
 
     display: flex;
@@ -146,6 +147,8 @@ header section#profile {
     align-items: center;
 
     gap: var(--space-small);
+
+    justify-self: end;
 }
 
 header section#profile h2 {
@@ -178,20 +181,31 @@ header section#profile img {
 }
 
 /* Logo */
+.logo > p {
+    color:#C94D27;
+}
 
 header .logo {
     grid-area: logo;
 
-    justify-self: end;
-}
+    display: flex;
 
+    flex-direction: row;
+
+    align-items: center;
+
+    gap: var(--space-small);
+
+    justify-self: start;
+}
 header .logo img {
     width: 55px;
     height: 55px;
+
     border-radius: 20px;
+
     object-fit: contain;
 }
-
 /* Navigation */
 
 header nav {
@@ -226,6 +240,78 @@ header nav a:hover {
 
     border-radius: var(--radius-small);
 }
+
+/* Theme Toggle Button */
+
+#theme-toggle {
+    width: 50px;
+    height: 50px;
+
+    border: 2px solid var(--primary);
+
+    border-radius: 50%;
+
+    background-color: var(--surface-light);
+
+    color: var(--primary);
+
+    font-size: 1.8rem;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    transition: all 0.3s ease;
+}
+
+/* Hover Effect */
+
+#theme-toggle:hover {
+    transform: rotate(20deg) scale(1.1);
+
+    box-shadow: 0 0 12px rgba(255, 113, 63, 0.4);
+}
+
+
+/* Theme Toggle Button */
+
+#theme-toggle {
+    width: 50px;
+    height: 50px;
+
+    border: 2px solid var(--primary);
+
+    border-radius: 50%;
+
+    background-color: var(--surface-light);
+
+    color: var(--primary);
+
+    font-size: 1.8rem;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    transition: all 0.3s ease;
+}
+
+/* Hover Effect */
+
+#theme-toggle:hover {
+    transform: rotate(20deg) scale(1.1);
+
+    box-shadow: 0 0 12px rgba(255, 113, 63, 0.4);
+}
+
 
 
 /* =========================================
@@ -454,72 +540,132 @@ fieldset button:hover {
 }
 
 
+
 /* =========================================
-   7. TASK LIST
+   7. TASK LIST TABLE
 ========================================= */
 
-#tasks:has(ul) > ul {
-    list-style: none;
-
-    display: grid;
-
-    grid-template-columns: 1fr;
-
-    gap: var(--space-medium);
-}
-
-#tasks:has(ul) li {
+#tasks {
     min-width: 0;
+
+    grid-column: 1 / -1;
+
+    width: 100%;
 }
 
-/* Task Cards */
+/* Table Container */
 
-#tasks:has(ul) article {
-    background-color: var(--surface-light);
+#tasks .table-container {
+    width: 100%;
 
-    padding: var(--space-medium);
+    overflow-x: auto;
+
+    margin-top: var(--space-medium);
 
     border: 1px solid var(--border);
 
-    border-left: 4px solid var(--primary);
-
     border-radius: var(--radius-medium);
-
-    height: 100%;
-
-    transition: transform 0.3s ease,
-                box-shadow 0.3s ease;
 }
 
-#tasks:has(ul) article:hover {
-    transform: translateY(-3px);
+/* Table */
 
-    box-shadow: 0 0 12px rgba(255, 113, 63, 0.15);
+#tasks table {
+    width: 100%;
+
+    min-width: 950px;
+
+    border-collapse: collapse;
+
+    background-color: var(--surface-light);
+
+    text-align: left;
 }
 
-#tasks:has(ul) article h3 {
+/* Table Header */
+
+#tasks thead {
+    background-color: var(--background);
+}
+
+#tasks th {
     color: var(--primary);
 
-    margin-bottom: var(--space-small);
-}
-
-#tasks:has(ul) article p {
-    color: var(--text-secondary);
+    padding: var(--space-medium);
 
     font-size: 0.95rem;
+
+    border-bottom: 2px solid var(--border);
+
+    white-space: nowrap;
+}
+
+/* Table Cells */
+
+#tasks td {
+    color: var(--text-secondary);
+
+    padding: var(--space-medium);
+
+    border-bottom: 1px solid var(--border);
+
+    font-size: 0.9rem;
+}
+
+/* Task Name */
+
+#tasks tbody td:first-child {
+    color: var(--primary);
+
+    font-weight: bold;
+
+    min-width: 170px;
+}
+
+/* Table Row Hover */
+
+#tasks tbody tr {
+    transition: background-color 0.3s ease;
+}
+
+#tasks tbody tr:hover {
+    background-color: rgba(255, 113, 63, 0.08);
 }
 
 /* Priority */
 
-#tasks:has(ul) article p:nth-of-type(3) {
+#tasks .priority-high {
+    color: var(--danger);
+
+    font-weight: bold;
+}
+
+#tasks .priority-medium {
     color: var(--warning);
+
+    font-weight: bold;
+}
+
+#tasks .priority-low {
+    color: var(--success);
 
     font-weight: bold;
 }
 
 /* Status */
 
-#tasks:has(ul) article p:nth-of-type(5) {
+#tasks .status-progress {
+    color: var(--primary);
+
+    font-weight: bold;
+}
+
+#tasks .status-pending {
+    color: var(--warning);
+
+    font-weight: bold;
+}
+
+#tasks .status-completed {
     color: var(--success);
 
     font-weight: bold;
@@ -527,24 +673,33 @@ fieldset button:hover {
 
 /* Completed Task */
 
-#tasks:has(ul) li:nth-child(3) article {
-    border-left-color: var(--success);
-
+#tasks .completed-task {
     background-color: #18251C;
 }
 
-#tasks:has(ul) li:nth-child(3) article h3 {
+#tasks .completed-task td:first-child {
     color: var(--success);
 
     text-decoration: line-through;
 }
 
-/* Task Buttons */
+/* Checkbox */
 
-#tasks:has(ul) article button {
-    padding: 0.5rem 0.9rem;
+#tasks input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
 
-    margin: var(--space-small) 0.3rem 0 0;
+    accent-color: var(--success);
+
+    cursor: pointer;
+}
+
+/* Buttons */
+
+#tasks button {
+    padding: 0.5rem 0.8rem;
+
+    margin: 0.15rem;
 
     border: none;
 
@@ -554,29 +709,34 @@ fieldset button:hover {
 
     font-weight: bold;
 
+    cursor: pointer;
+
     transition: opacity 0.3s ease;
 }
 
-/* Edit */
+/* Edit Button */
 
-#tasks:has(ul) article button:first-of-type {
+#tasks .edit-btn {
     background-color: var(--primary);
 }
 
-/* Delete */
+/* Delete Button */
 
-#tasks:has(ul) article button:last-of-type {
+#tasks .delete-btn {
     background-color: var(--danger);
 }
 
-#tasks:has(ul) article button:hover {
+/* Button Hover */
+
+#tasks button:hover {
     opacity: 0.8;
 }
 
 
-/* =========================================
+
+/* 
    8. TASK CATEGORIES
-========================================= */
+ */
 
 #categories > ul {
     list-style: none;
